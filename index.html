@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Storybooks | Tieng Anh Di Lam</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: #fffaf0;
+    color: #344054;
+    min-height: 100vh;
+}
+
+header {
+    background: #fff;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    color: #f29b38;
+}
+
+.logo span {
+    color: #4b9b75;
+}
+
+nav a {
+    text-decoration: none;
+    color: #596579;
+    margin-left: 24px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+    background: linear-gradient(135deg, #fff0d5, #e4f7e9);
+}
+
+.hero .tag {
+    display: inline-block;
+    background: white;
+    color: #4b9b75;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    color: #315f4b;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #64756a;
+    max-width: 600px;
+    margin: auto;
+}
+
+.section {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 0 22px;
+}
+
+.section h2 {
+    font-size: 28px;
+    color: #315f4b;
+    margin-bottom: 10px;
+}
+
+.section .subtitle {
+    color: #89928b;
+    margin-bottom: 28px;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.story-card {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0,0,0,.07);
+    transition: .25s;
+}
+
+.story-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.story-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.story-content {
+    padding: 23px;
+}
+
+.level {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e8f6eb;
+    color: #43885e;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.story-content h3 {
+    color: #344f40;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.story-content p {
+    color: #89928b;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 45px;
+    margin-bottom: 20px;
+}
+
+.start-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #65ae7c;
+    color: white;
+    padding: 13px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.start-btn:hover {
+    background: #43885e;
+}
+
+.coming {
+    opacity: .65;
+}
+
+footer {
+    text-align: center;
+    background: #315f4b;
+    color: white;
+    padding: 30px 15px;
+    margin-top: 70px;
+    line-height: 1.8;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 48px 18px;
+    }
+
+    .section {
+        margin: 38px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        TIẾNG ANH <span>DÌ LAM</span>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#stories">Stories</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="tag">🌟 LEARN ENGLISH THROUGH STORIES</div>
+
+    <h1>Interactive Storybooks</h1>
+
+    <p>
+        Read, Listen, Play and Learn!
+        Discover the wonderful world of English
+        through interactive stories.
+    </p>
+</section>
+
+<section class="section" id="stories">
+
+    <h2>📚 Our Story Collection</h2>
+
+    <p class="subtitle">
+        Choose a story and start your English adventure!
+    </p>
+
+    <div class="story-grid">
+
+        <!-- STORY 01 -->
+
+        <div class="story-card">
+
+            <img
+                class="story-image"
+                src="images/caterpillar-cover.jpg"
+                alt="The Very Hungry Caterpillar"
+                onerror="this.style.display='none'"
+            >
+
+            <div class="story-content">
+
+                <span class="level">BEGINNER</span>
+
+                <h3>The Very Hungry Caterpillar</h3>
+
+                <p>
+                    Follow a little caterpillar
+                    on its wonderful journey
+                    from an egg to a beautiful butterfly.
+                </p>
+
+                <a
+                    class="start-btn"
+                    href="tieng_anh_di_lam_a_tiny_hungry_caterpillar.html"
+                >
+                    START READING →
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <h3>TIẾNG ANH DÌ LAM</h3>
+    <p>Making English Learning Fun and Meaningful!</p>
+    <p>© 2026 Interactive Storybooks</p>
+</footer>
+
+</body>
+</html>
