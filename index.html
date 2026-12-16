@@ -1,606 +1,341 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8ec">
+  <meta name="description" content="Interactive Storybooks - Tiếng Anh Dì Lam">
+  <title>Interactive Storybooks | TIẾNG ANH DÌ LAM</title>
 
-<title>Interactive Storybooks | Tieng Anh Di Lam</title>
-
-<meta name="description" content="Discover interactive English storybooks. Read, listen, play and learn English with Tieng Anh Di Lam.">
-
-<style>
-:root {
-    --green: #4f9870;
-    --dark-green: #285b43;
-    --orange: #f4a340;
-    --cream: #fffaf1;
-    --text: #344054;
-    --muted: #778477;
-    --white: #ffffff;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    min-height: 100vh;
-}
-
-/* HEADER */
-
-header {
-    width: 100%;
-    background: rgba(255,255,255,.96);
-    padding: 18px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 3px 18px rgba(0,0,0,.05);
-    position: relative;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 21px;
-    font-weight: 900;
-    color: var(--orange);
-    letter-spacing: .3px;
-}
-
-.logo span {
-    color: var(--green);
-}
-
-nav {
-    display: flex;
-    gap: 28px;
-}
-
-nav a {
-    color: var(--text);
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 14px;
-    transition: .2s;
-}
-
-nav a:hover {
-    color: var(--green);
-}
-
-/* HERO */
-
-.hero {
-    text-align: center;
-    padding: 75px 20px 65px;
-    background: linear-gradient(135deg, #fff0d7, #e4f5e8);
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::before {
-    content: "🌼";
-    position: absolute;
-    left: 8%;
-    top: 30px;
-    font-size: 48px;
-    opacity: .65;
-}
-
-.hero::after {
-    content: "🦋";
-    position: absolute;
-    right: 9%;
-    bottom: 25px;
-    font-size: 55px;
-    opacity: .8;
-}
-
-.tag {
-    display: inline-block;
-    background: white;
-    color: var(--green);
-    padding: 10px 20px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    color: var(--dark-green);
-    font-size: clamp(34px, 6vw, 58px);
-    margin-bottom: 18px;
-    line-height: 1.15;
-}
-
-.hero p {
-    color: #65796b;
-    font-size: 17px;
-    line-height: 1.8;
-    max-width: 620px;
-    margin: auto;
-}
-
-.hero-button {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 15px 30px;
-    background: var(--green);
-    color: white;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
-    transition: .25s;
-}
-
-.hero-button:hover {
-    background: var(--dark-green);
-    transform: translateY(-3px);
-}
-
-/* MAIN SECTION */
-
-.section {
-    max-width: 1120px;
-    margin: 65px auto;
-    padding: 0 24px;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 38px;
-}
-
-.section-heading h2 {
-    color: var(--dark-green);
-    font-size: clamp(25px, 4vw, 34px);
-    margin-bottom: 12px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-/* STORY GRID */
-
-.story-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(270px, 340px)
-    );
-    justify-content: center;
-    gap: 30px;
-}
-
-.story-card {
-    background: white;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 7px 25px rgba(0,0,0,.07);
-    transition: transform .25s, box-shadow .25s;
-}
-
-.story-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 14px 32px rgba(0,0,0,.12);
-}
-
-/* STORY COVER */
-
-.story-cover {
-    height: 230px;
-    background: linear-gradient(145deg, #d9f0c9, #fdf0cb);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.story-cover::before {
-    content: "☀️";
-    position: absolute;
-    top: 18px;
-    right: 25px;
-    font-size: 35px;
-}
-
-.story-cover::after {
-    content: "🌿";
-    position: absolute;
-    bottom: 12px;
-    left: 20px;
-    font-size: 42px;
-}
-
-.caterpillar-art {
-    font-size: 75px;
-    line-height: 1.2;
-    filter: drop-shadow(0 5px 4px rgba(0,0,0,.1));
-    animation: float 3s ease-in-out infinite;
-}
-
-.cover-title {
-    color: var(--dark-green);
-    font-size: 16px;
-    font-weight: 900;
-    margin-top: 10px;
-    text-align: center;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
+  <style>
+    :root {
+      --ink: #34433b;
+      --muted: #718078;
+      --green: #527b5d;
+      --green-dark: #3d6248;
+      --cream: #fff8ec;
+      --paper: #ffffff;
+      --line: #e9e5da;
     }
-    50% {
-        transform: translateY(-8px);
+
+    * {
+      box-sizing: border-box;
     }
-}
 
-/* STORY CONTENT */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, #f8e6d5 0, transparent 24rem),
+        radial-gradient(circle at 92% 80%, #e6efdf 0, transparent 25rem),
+        var(--cream);
+    }
 
-.story-content {
-    padding: 25px;
-}
-
-.level {
-    display: inline-block;
-    padding: 7px 13px;
-    background: #e8f5e9;
-    color: var(--green);
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: .6px;
-    margin-bottom: 15px;
-}
-
-.story-content h3 {
-    color: var(--dark-green);
-    font-size: 21px;
-    line-height: 1.4;
-    margin-bottom: 12px;
-}
-
-.story-content p {
-    color: #788579;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 22px;
-    min-height: 75px;
-}
-
-.start-btn {
-    display: block;
-    width: 100%;
-    text-align: center;
-    text-decoration: none;
-    background: var(--green);
-    color: white;
-    padding: 14px 18px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: .5px;
-    transition: .2s;
-}
-
-.start-btn:hover {
-    background: var(--dark-green);
-}
-
-/* LEARNING BENEFITS */
-
-.benefits {
-    max-width: 1050px;
-    margin: 75px auto;
-    padding: 0 24px;
-}
-
-.benefit-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-.benefit {
-    background: white;
-    border-radius: 18px;
-    padding: 25px 15px;
-    text-align: center;
-    box-shadow: 0 5px 18px rgba(0,0,0,.04);
-}
-
-.benefit .icon {
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-.benefit h3 {
-    color: var(--dark-green);
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.benefit p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-/* FOOTER */
-
-footer {
-    background: var(--dark-green);
-    color: white;
-    text-align: center;
-    padding: 40px 20px;
-    line-height: 1.9;
-}
-
-footer h3 {
-    font-size: 22px;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-}
-
-footer p {
-    font-size: 13px;
-    opacity: .85;
-}
-
-/* MOBILE */
-
-@media(max-width: 700px) {
+    .page {
+      width: min(1080px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
 
     header {
-        padding: 17px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 0 26px;
     }
 
-    .logo {
-        font-size: 17px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      font-size: 13px;
     }
 
-    nav {
-        gap: 14px;
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #e7efdf;
+      font-size: 23px;
     }
 
-    nav a {
-        font-size: 12px;
+    .top-note {
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .hero {
-        padding: 60px 20px;
+      text-align: center;
+      padding: 52px 18px 42px;
     }
 
-    .hero::before {
-        left: 3%;
-        font-size: 30px;
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #edf2e8;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
     }
 
-    .hero::after {
-        right: 3%;
-        font-size: 35px;
+    h1 {
+      margin: 18px 0 12px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(38px, 7vw, 66px);
+      line-height: 1.05;
+      color: #395b43;
     }
 
-    .section {
-        margin: 48px auto;
+    .hero p {
+      max-width: 590px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
     }
 
-    .benefit-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 380px) {
-    nav {
-        gap: 9px;
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin: 22px 0 18px;
     }
 
-    nav a {
-        font-size: 11px;
+    .section-heading h2 {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 27px;
     }
 
-    .benefit-grid {
-        grid-template-columns: 1fr 1fr;
+    .section-heading span {
+      color: var(--muted);
+      font-size: 13px;
     }
-}
 
-</style>
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .story-card {
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(62, 76, 58, .07);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(62, 76, 58, .12);
+    }
+
+    .cover {
+      min-height: 205px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f7e5d1, #e8efdf);
+      font-size: 88px;
+    }
+
+    .story-content {
+      padding: 22px;
+    }
+
+    .tag {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .story-content h3 {
+      margin: 9px 0 8px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 25px;
+    }
+
+    .story-content p {
+      min-height: 48px;
+      margin: 0 0 19px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .open-story {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 17px;
+      border-radius: 999px;
+      color: white;
+      background: var(--green);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .2s ease;
+    }
+
+    .open-story:hover {
+      background: var(--green-dark);
+    }
+
+    .coming-soon {
+      margin-top: 22px;
+      padding: 20px;
+      border: 1px dashed #c9d4c3;
+      border-radius: 18px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+      background: rgba(255,255,255,.45);
+    }
+
+    footer {
+      margin-top: 54px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        width: min(100% - 24px, 520px);
+        padding-top: 16px;
+      }
+
+      header {
+        align-items: flex-start;
+      }
+
+      .top-note {
+        max-width: 110px;
+        text-align: right;
+        line-height: 1.5;
+      }
+
+      .hero {
+        padding: 38px 8px 30px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .cover {
+        min-height: 175px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="page">
 
-<!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">📚</div>
+        <span>TIẾNG ANH DÌ LAM</span>
+      </div>
 
-<header>
+      <div class="top-note">
+        Read · Listen · Learn
+      </div>
+    </header>
 
-    <div class="logo">
-        TIẾNG ANH <span>DÌ LAM</span>
-    </div>
+    <main>
 
-    <nav>
-        <a href="#">HOME</a>
-        <a href="#stories">STORIES</a>
-        <a href="#benefits">ABOUT</a>
-    </nav>
+      <section class="hero">
+        <span class="eyebrow">
+          Little stories, big learning
+        </span>
 
-</header>
-
-
-<!-- HERO -->
-
-<section class="hero">
-
-    <div class="tag">
-        🌟 LEARN ENGLISH THROUGH STORIES
-    </div>
-
-    <h1>Interactive Storybooks</h1>
-
-    <p>
-        Read, Listen, Play and Learn!
-        Discover the wonderful world of English
-        through fun and interactive stories.
-    </p>
-
-    <a href="#stories" class="hero-button">
-        EXPLORE STORIES →
-    </a>
-
-</section>
-
-
-<!-- STORY COLLECTION -->
-
-<section class="section" id="stories">
-
-    <div class="section-heading">
-
-        <h2>📚 Our Story Collection</h2>
+        <h1>
+          Interactive<br>Storybooks
+        </h1>
 
         <p>
-            Choose your favorite story
-            and start your English adventure!
+          A little world of stories for young English learners.
+          Read, listen, play and learn one page at a time!
         </p>
+      </section>
 
-    </div>
+      <section aria-labelledby="stories-title">
 
+        <div class="section-heading">
+          <h2 id="stories-title">Choose a story</h2>
+          <span>Explore our story collection</span>
+        </div>
 
-    <div class="story-grid">
+        <div class="story-grid">
 
-        <!-- STORY 01: CATERPILLAR -->
+          <article class="story-card">
 
-        <article class="story-card">
-
-            <div class="story-cover">
-
-                <div class="caterpillar-art">
-                    🥚 🐛 🦋
-                </div>
-
-                <div class="cover-title">
-                    A LITTLE CATERPILLAR'S JOURNEY
-                </div>
-
+            <div class="cover" role="img"
+                 aria-label="A little caterpillar">
+              🐛
             </div>
-
 
             <div class="story-content">
 
-                <span class="level">
-                    BEGINNER
-                </span>
+              <div class="tag">
+                Story 01 · Beginner
+              </div>
 
-                <h3>
-                    The Very Hungry Caterpillar
-                </h3>
+              <h3>A Tiny Caterpillar</h3>
 
-                <p>
-                    Follow a little caterpillar
-                    on its wonderful journey
-                    from an egg to a beautiful butterfly.
-                    Read, listen and practice English!
-                </p>
+              <p>
+                Follow a tiny caterpillar on its wonderful journey
+                as it grows and changes into a butterfly.
+              </p>
 
-                <a
-                    class="start-btn"
-                    href="A_tiny_caterpillar.html"
-                >
-                    START READING →
-                </a>
+              <a class="open-story"
+                 href="./A_tiny_caterpillar.html">
+                Read this story
+                <span aria-hidden="true">→</span>
+              </a>
 
             </div>
+          </article>
 
-        </article>
-
-
-        <!-- FUTURE STORIES CAN BE ADDED HERE -->
-
-    </div>
-
-</section>
-
-
-<!-- LEARNING BENEFITS -->
-
-<section class="benefits" id="benefits">
-
-    <div class="section-heading">
-
-        <h2>✨ Learn Through Play</h2>
-
-        <p>
-            A fun and engaging way to develop
-            English skills.
-        </p>
-
-    </div>
-
-
-    <div class="benefit-grid">
-
-        <div class="benefit">
-            <div class="icon">👀</div>
-            <h3>Read</h3>
-            <p>Explore stories and learn new words.</p>
         </div>
 
-        <div class="benefit">
-            <div class="icon">🔊</div>
-            <h3>Listen</h3>
-            <p>Listen and practice English pronunciation.</p>
+        <div class="coming-soon">
+          🌱 More little stories are coming soon.
+          Keep reading and keep growing!
         </div>
 
-        <div class="benefit">
-            <div class="icon">🧩</div>
-            <h3>Play</h3>
-            <p>Arrange words and complete fun activities.</p>
-        </div>
+      </section>
 
-        <div class="benefit">
-            <div class="icon">🌱</div>
-            <h3>Grow</h3>
-            <p>Build confidence one story at a time.</p>
-        </div>
+    </main>
 
-    </div>
+    <footer>
+      <strong>TIẾNG ANH DÌ LAM</strong>
+      <br>
+      Making English learning joyful, one story at a time.
+    </footer>
 
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <h3>TIẾNG ANH DÌ LAM</h3>
-
-    <p>
-        Making English Learning Fun and Meaningful!
-    </p>
-
-    <p>
-        © 2026 Interactive Storybooks
-    </p>
-
-</footer>
-
+  </div>
 </body>
 </html>
